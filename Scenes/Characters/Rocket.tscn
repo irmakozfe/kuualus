@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cv14gkvawes05" path="res://Art/Characters/rocket.png" id="2_dp6tq"]
 [ext_resource type="Script" uid="uid://dx6giwja3vlqr" path="res://Code/Combat/Gun.cs" id="3_x18n3"]
 [ext_resource type="PackedScene" uid="uid://cvba72dd6mgdg" path="res://Scenes/Characters/RocketBullet.tscn" id="4_esc57"]
+[ext_resource type="AudioStream" uid="uid://c7qyl5sowhd2g" path="res://SoundEffects/freesound_community-jet-engine-6753.wav" id="5_m0ktp"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_x18n3"]
 radius = 11.0
@@ -75,5 +76,10 @@ initial_velocity_max = 403.5
 scale_amount_min = 2.0
 scale_amount_max = 3.0
 color_ramp = SubResource("Gradient_m0ktp")
+
+[node name="ThrustSound" type="AudioStreamPlayer2D" parent="." unique_id=1198424541]
+position = Vector2(0, 39)
+stream = ExtResource("5_m0ktp")
+bus = &"SFX"
 
 [connection signal="Exploded" from="." to="Sprite2D" method="hide"]

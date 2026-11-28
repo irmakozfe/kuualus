@@ -47,6 +47,7 @@ namespace Thrust.Characters
 		[Export] private CpuParticles2D _flameParticles;
 		[Export] public float ThrustRampSpeed = 4;
 		private float _thrustLevel = 0;
+		private AudioStreamPlayer2D _thrustSound;
 
 		// ROCKET SIZE
 		private float _rocketSize = 1f;
@@ -107,6 +108,9 @@ namespace Thrust.Characters
 			ApplyRocketSize();
 			CurrentHealth = MaxHealth;
 			Fuel = _maxFuel;
+
+			_thrustSound = GetNode<AudioStreamPlayer2D>("ThrustSound");
+			_thrustSound.Play();
 
 			ContactMonitor = true;
 			MaxContactsReported = 4;
@@ -179,6 +183,9 @@ namespace Thrust.Characters
 			bool isThrusting = Input.IsActionPressed(Config.RocketThrustActionName);
 			float target = isThrusting ? 1 : 0;
 			_thrustLevel = Mathf.MoveToward(_thrustLevel, target, ThrustRampSpeed * (float)delta);
+
+			_thrustSound.VolumeDb = Mathf.LinearToDb(Mathf.Max(_thrustLevel, 0.0001f));
+
 			if (isThrusting && Fuel > 0)
 			{
 				Vector2 thrustDirection = -GlobalTransform.Y;
