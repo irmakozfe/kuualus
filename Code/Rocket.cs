@@ -44,7 +44,7 @@ namespace Thrust.Characters
 		private float _cargoMass = 0;
 
 		// THRUST
-		[Export] private CpuParticles2D _flameParticles;
+		[Export] private GpuParticles2D _flameParticles;
 		[Export] public float ThrustRampSpeed = 4;
 		private float _thrustLevel = 0;
 		private AudioStreamPlayer2D _thrustSound;
@@ -150,6 +150,7 @@ namespace Thrust.Characters
 				size
 			);
 
+			// Resize the flame particles.
 			_flameParticles.Position = new Vector2(0, 40f) * size;
 			_flameParticles.Scale = Vector2.One * size;
 		}
@@ -308,8 +309,11 @@ namespace Thrust.Characters
 		private void UpdateFlameParticles(float thrustLevel)
 		{
 			_flameParticles.Emitting = thrustLevel > 0.01f;
-			_flameParticles.InitialVelocityMin = Mathf.Lerp(250,350, thrustLevel);
-			_flameParticles.InitialVelocityMax = Mathf.Lerp(300,400, thrustLevel);
+			_flameParticles.AmountRatio = thrustLevel;
+
+			ParticleProcessMaterial mat = (ParticleProcessMaterial)_flameParticles.ProcessMaterial;
+			mat.InitialVelocityMin = Mathf.Lerp(250f, 350f, thrustLevel);
+			mat.InitialVelocityMax = Mathf.Lerp(300f, 400f, thrustLevel);
 			// _flameParticles.ScaleAmountMax = Mathf.Lerp(0.5f, 1.2f, thrustLevel);
 		}
 	}
