@@ -17,3 +17,5 @@ Thumbs.db
 
 .gitattributes
 .editorconfig
+Builds/
+export_presets-cfg
