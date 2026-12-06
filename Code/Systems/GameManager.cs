@@ -78,8 +78,9 @@ namespace Thrust.Systems
 
 		public static Vector2I MinWindowSize { get; private set; }
 
-        public override void _Ready()
+		public override void _Ready()
 		{
+			ProcessMode = ProcessModeEnum.Always;
 			// HACK: Initialize the first state
 			// TODO: Replace this with a proper implementation
 			MinWindowSize = GetWindow().Size;
@@ -200,6 +201,20 @@ namespace Thrust.Systems
 			if (amount <= 0) return;
 			Score += amount;
 		}
+		public override void _UnhandledInput(InputEvent @event)
+		{
+			if (!@event.IsActionPressed("pause")) return;
+
+			if (ActiveState?.StateType == GameStateType.InGame)
+			{
+				ChangeState(GameStateType.Pause);
+			}
+			else if (ActiveState?.StateType == GameStateType.Pause)
+			{
+				ActivatePreviousState();
+			}
+		}
+		
 		#endregion Accessors
 		#region Private
 		/// <summary>

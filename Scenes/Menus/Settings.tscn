@@ -10,7 +10,11 @@ font_size = 22
 [sub_resource type="LabelSettings" id="LabelSettings_he6jc"]
 font_size = 13
 
-[node name="Settings" type="Control" unique_id=350449844 node_paths=PackedStringArray("_masterAudioControl", "_musicAudioControl", "_sfxAudioControl", "_mainMenuButton", "_cancelButton", "_saveButton", "_okButton")]
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1772744648]
+process_mode = 3
+layer = 10
+
+[node name="Settings" type="Control" parent="." unique_id=350449844 node_paths=PackedStringArray("_masterAudioControl", "_musicAudioControl", "_sfxAudioControl", "_mainMenuButton", "_cancelButton", "_saveButton", "_okButton")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -32,7 +36,7 @@ _cancelButton = NodePath("NinePatchRect/HBoxContainer/Cancel")
 _saveButton = NodePath("NinePatchRect/HBoxContainer/Save")
 _okButton = NodePath("NinePatchRect/HBoxContainer/Ok")
 
-[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1521306825]
+[node name="NinePatchRect" type="NinePatchRect" parent="Settings" unique_id=1521306825]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -53,7 +57,7 @@ patch_margin_bottom = 50
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="Label" type="Label" parent="NinePatchRect" unique_id=1533370641]
+[node name="Label" type="Label" parent="Settings/NinePatchRect" unique_id=1533370641]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -64,7 +68,7 @@ label_settings = SubResource("LabelSettings_e6s6k")
 horizontal_alignment = 1
 vertical_alignment = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="NinePatchRect" unique_id=885136900]
+[node name="VBoxContainer" type="VBoxContainer" parent="Settings/NinePatchRect" unique_id=885136900]
 layout_mode = 1
 anchors_preset = 14
 anchor_top = 0.5
@@ -77,22 +81,22 @@ offset_bottom = 15.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="NinePatchRect/VBoxContainer" unique_id=427360316]
+[node name="Label" type="Label" parent="Settings/NinePatchRect/VBoxContainer" unique_id=427360316]
 layout_mode = 2
 text = "Audio"
 label_settings = SubResource("LabelSettings_he6jc")
 horizontal_alignment = 1
 
-[node name="Master" parent="NinePatchRect/VBoxContainer" unique_id=1831130955 instance=ExtResource("2_0le60")]
+[node name="Master" parent="Settings/NinePatchRect/VBoxContainer" unique_id=1831130955 instance=ExtResource("2_0le60")]
 layout_mode = 2
 
-[node name="Music" parent="NinePatchRect/VBoxContainer" unique_id=1847322792 instance=ExtResource("2_0le60")]
+[node name="Music" parent="Settings/NinePatchRect/VBoxContainer" unique_id=1847322792 instance=ExtResource("2_0le60")]
 layout_mode = 2
 
-[node name="SFX" parent="NinePatchRect/VBoxContainer" unique_id=815867902 instance=ExtResource("2_0le60")]
+[node name="SFX" parent="Settings/NinePatchRect/VBoxContainer" unique_id=815867902 instance=ExtResource("2_0le60")]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="NinePatchRect" unique_id=2031571258]
+[node name="HBoxContainer" type="HBoxContainer" parent="Settings/NinePatchRect" unique_id=2031571258]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -106,22 +110,22 @@ grow_horizontal = 2
 grow_vertical = 0
 alignment = 1
 
-[node name="MainMenu" type="Button" parent="NinePatchRect/HBoxContainer" unique_id=1042124894]
+[node name="MainMenu" type="Button" parent="Settings/NinePatchRect/HBoxContainer" unique_id=1042124894]
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
 text = "MAIN MENU"
 
-[node name="Cancel" type="Button" parent="NinePatchRect/HBoxContainer" unique_id=244878372]
+[node name="Cancel" type="Button" parent="Settings/NinePatchRect/HBoxContainer" unique_id=244878372]
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
 text = "CANCEL"
 
-[node name="Save" type="Button" parent="NinePatchRect/HBoxContainer" unique_id=1823571233]
+[node name="Save" type="Button" parent="Settings/NinePatchRect/HBoxContainer" unique_id=1823571233]
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
 text = "SAVE"
 
-[node name="Ok" type="Button" parent="NinePatchRect/HBoxContainer" unique_id=1166801863]
+[node name="Ok" type="Button" parent="Settings/NinePatchRect/HBoxContainer" unique_id=1166801863]
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
 text = "OK"
