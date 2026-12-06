@@ -79,9 +79,8 @@ _fireEffect = 3
 
 [node name="FlameParticle" type="GPUParticles2D" parent="." unique_id=437380034]
 position = Vector2(0, 39)
-emitting = false
 amount = 100
-lifetime = 0.27
+lifetime = 0.2
 fixed_fps = 0
 draw_order = 0
 process_material = SubResource("ParticleProcessMaterial_5ixrd")
