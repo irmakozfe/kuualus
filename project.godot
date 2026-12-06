@@ -13,6 +13,7 @@ config_version=5
 config/name="Kuualus"
 run/main_scene="uid://bn7fi2cutcrmw"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
+config/icon="uid://b8u1qig5stagw"
 
 [autoload]
 
@@ -22,8 +23,8 @@ GameManager="*uid://daukbforl3oo2"
 
 window/size/viewport_width=640
 window/size/viewport_height=360
-window/size/window_width_override=1280
-window/size/window_height_override=720
+window/size/window_width_override=1920
+window/size/window_height_override=1080
 window/stretch/mode="viewport"
 window/stretch/scale_mode="integer"
 
