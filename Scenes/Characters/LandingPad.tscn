@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cxttkgshagjtq" path="res://Code/CargoPad.cs" id="1_4gn4t"]
 [ext_resource type="Texture2D" uid="uid://bj7vjctrc57jw" path="res://Art/Characters/LandingPad.png" id="2_6wwte"]
 [ext_resource type="Texture2D" uid="uid://dgr8ipdwofeso" path="res://Art/Characters/LandingPadForeground.png" id="3_tg3vo"]
+[ext_resource type="PackedScene" uid="uid://dcvldw71egsxj" path="res://Scenes/HUD/LandingPadMinimapMarker.tscn" id="4_tg3vo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g7bj4"]
 size = Vector2(140, 6)
@@ -17,13 +18,6 @@ colors = PackedColorArray(0.24661055, 0.46834952, 1, 1, 0, 0.59607846, 0.6, 0)
 scale = Vector2(0.7, 1)
 collision_layer = 2
 script = ExtResource("1_4gn4t")
-MaxLandingSpeed = null
-MaxAngularSpeed = null
-MaxUprightAngle = null
-RequiredStableTime = null
-IsDeliveryPad = null
-CargoMass = null
-DeliveryPoints = null
 _beam = NodePath("Line2D")
 
 [node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1152901806]
@@ -67,3 +61,9 @@ width = 0.0
 gradient = SubResource("Gradient_1xqow")
 begin_cap_mode = 2
 end_cap_mode = 2
+
+[node name="MinimapMarker" parent="." unique_id=943519560 instance=ExtResource("4_tg3vo")]
+z_index = 2
+position = Vector2(-2.857143, -5)
+scale = Vector2(3, 2.176)
+polygon = PackedVector2Array(-20, -20, 20, -20, 74.28571, 0, 20, 20, 0.57562256, 20, -20, 20, -65.71429, 1)

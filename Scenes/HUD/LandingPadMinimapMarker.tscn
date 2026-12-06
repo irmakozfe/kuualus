@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dcvldw71egsxj"]
+
+[ext_resource type="PackedScene" uid="uid://ddolofwib5sus" path="res://Scenes/HUD/MinimapMarker.tscn" id="1_wm6au"]
+
+[node name="MinimapMarker" unique_id=943519560 instance=ExtResource("1_wm6au")]
+color = Color(0.08235294, 0.84313726, 0.12941177, 1)
+polygon = PackedVector2Array(-20, -20, 20, -20, 74.286, 0, 20, 20, 0.576, 20, -20, 20, -65.71, 1)

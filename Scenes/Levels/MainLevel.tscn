@@ -15,11 +15,29 @@
 [ext_resource type="PackedScene" uid="uid://b2sl1w747gcp6" path="res://Scenes/Effects/EffectPlayer.tscn" id="13_effpl"]
 
 [node name="MainLevel" type="Node2D" unique_id=1186891382]
+visibility_layer = 3
 
 [node name="Level1" parent="." unique_id=1237842501 instance=ExtResource("2_2k4q3")]
+visibility_layer = 3
 position = Vector2(15, -1)
 
+[node name="TileMapLayer3" parent="Level1" index="2" unique_id=1176755349]
+visibility_layer = 3
+
+[node name="AntiAirCraftGun" parent="Level1" index="3" unique_id=1520185745]
+visibility_layer = 3
+
+[node name="Fuel" parent="Level1" index="4" unique_id=1075416144]
+visibility_layer = 3
+
+[node name="AntiAirCraftGun2" parent="Level1" index="5" unique_id=1061533797]
+visibility_layer = 3
+
+[node name="AntiAirCraftGun3" parent="Level1" index="6" unique_id=1543556052]
+visibility_layer = 3
+
 [node name="Rocket" parent="." unique_id=1384398106 instance=ExtResource("1_3auna")]
+visibility_layer = 3
 z_index = 10
 position = Vector2(-18, 50)
 collision_mask = 3
@@ -34,13 +52,10 @@ _fuelConsumptionRate = 2.0
 RocketSize = 0.65
 
 [node name="LandingPad" parent="." unique_id=826116055 node_paths=PackedStringArray("Crate") instance=ExtResource("3_lnwy5")]
+visibility_layer = 3
 position = Vector2(2812, 160)
 Crate = NodePath("../Crate")
 CargoMass = 0.8
-MaxLandingSpeed = 20.0
-MaxAngularSpeed = 10.0
-MaxUprightAngle = 15.0
-RequiredStableTime = 2.0
 
 [node name="LandingNotification" type="CanvasLayer" parent="." unique_id=357075434]
 
@@ -71,6 +86,9 @@ offset_right = 69.0
 offset_bottom = 17.0
 scale = Vector2(2, 2)
 value = 70.0
+
+[node name="Minimap" parent="HUD" index="1" unique_id=2050790845 node_paths=PackedStringArray("_tileMap")]
+_tileMap = NodePath("../../Level1/TileMapLayer3")
 
 [node name="FuelBar" type="TextureProgressBar" parent="HUD" unique_id=934622113]
 texture_filter = 1
@@ -116,15 +134,12 @@ texture = ExtResource("7_sx5r3")
 [node name="EffectPlayer" parent="." unique_id=324544998 instance=ExtResource("13_effpl")]
 
 [node name="LandingPad2" parent="." unique_id=20506285 instance=ExtResource("3_lnwy5")]
+visibility_layer = 3
 position = Vector2(-17, 112)
 scale = Vector2(0.65, 1)
 script = ExtResource("12_7woyo")
 DeliveryPoints = 500
 IsLastLevel = true
-MaxLandingSpeed = 20.0
-MaxAngularSpeed = 10.0
-MaxUprightAngle = 15.0
-RequiredStableTime = 2.0
 
 [connection signal="CargoLoaded" from="LandingPad" to="LandingNotification/SuccessLabel" method="hide"]
 [connection signal="CargoLoaded" from="LandingPad" to="CargoNotification/CargoLabel" method="show"]
@@ -133,4 +148,5 @@ RequiredStableTime = 2.0
 [connection signal="timeout" from="LandingNotification/HideTimer" to="LandingNotification/SuccessLabel" method="hide"]
 [connection signal="timeout" from="CargoNotification/HideTimer" to="CargoNotification/CargoLabel" method="hide"]
 
+[editable path="Level1"]
 [editable path="HUD"]
