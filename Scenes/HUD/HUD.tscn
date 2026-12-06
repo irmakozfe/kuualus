@@ -4,6 +4,16 @@
 [ext_resource type="Texture2D" uid="uid://c5sobihctcyf6" path="res://Art/HealthBar/healthbar_progress_orange.png" id="2_j55iy"]
 [ext_resource type="Texture2D" uid="uid://4nhj6lyo06xh" path="res://Art/HealthBar/healthbar_over.png" id="3_y7ck7"]
 [ext_resource type="Script" uid="uid://bdetrmjpj6k8m" path="res://Code/UI/HealthBar.cs" id="4_j55iy"]
+[ext_resource type="Script" uid="uid://cgosw7akq6ilw" path="res://Code/UI/Minimap.cs" id="5_7nfgj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7nfgj"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.47843137, 0.60784316, 0.6901961, 1)
+anti_aliasing = false
 
 [node name="HUD" type="CanvasLayer" unique_id=1633659929]
 
@@ -17,3 +27,32 @@ texture_over = ExtResource("3_y7ck7")
 texture_progress = ExtResource("2_j55iy")
 texture_progress_offset = Vector2(2, 2)
 script = ExtResource("4_j55iy")
+
+[node name="Minimap" type="SubViewportContainer" parent="." unique_id=2050790845 node_paths=PackedStringArray("_subViewport", "_camera")]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -240.0
+offset_bottom = 64.0
+grow_horizontal = 0
+stretch = true
+script = ExtResource("5_7nfgj")
+_subViewport = NodePath("SubViewport")
+_camera = NodePath("SubViewport/Camera2D")
+_padding = 1.0
+
+[node name="SubViewport" type="SubViewport" parent="Minimap" unique_id=1812923315]
+handle_input_locally = false
+size = Vector2i(240, 64)
+render_target_update_mode = 4
+
+[node name="Camera2D" type="Camera2D" parent="Minimap/SubViewport" unique_id=1576616273]
+
+[node name="MinimapFrame" type="Panel" parent="." unique_id=647510177]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -240.0
+offset_bottom = 64.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_7nfgj")

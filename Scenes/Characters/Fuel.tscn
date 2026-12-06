@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://caecl2lnsqa6i" path="res://Code/Fuel.cs" id="1_ji4le"]
 [ext_resource type="Texture2D" uid="uid://ci82suh145hvp" path="res://Art/Characters/FuelBlue.png" id="2_ji4le"]
+[ext_resource type="PackedScene" uid="uid://0kuy32pe3ko7" path="res://Scenes/HUD/FuelMinimapMarker.tscn" id="3_u0od6"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e6s6k"]
 radius = 11.0
@@ -35,3 +36,5 @@ collision_layer = 0
 position = Vector2(-22, 9.536743e-07)
 rotation = -1.5707964
 shape = SubResource("RectangleShape2D_e6s6k")
+
+[node name="MinimapMarker" parent="." unique_id=943519560 instance=ExtResource("3_u0od6")]

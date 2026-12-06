@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://ddolofwib5sus"]
+
+[node name="MinimapMarker" type="Polygon2D" unique_id=943519560]
+visibility_layer = 2
+polygon = PackedVector2Array(-20, -20, 20, -20, 20, 20, -20, 20)

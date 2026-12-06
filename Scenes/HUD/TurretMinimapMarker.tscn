@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://b3gg75217vdr4"]
+
+[ext_resource type="PackedScene" uid="uid://ddolofwib5sus" path="res://Scenes/HUD/MinimapMarker.tscn" id="1_mvmkw"]
+
+[node name="MinimapMarker" unique_id=943519560 instance=ExtResource("1_mvmkw")]
+scale = Vector2(2, 2)
+color = Color(1, 0.07058824, 0.05882353, 1)
