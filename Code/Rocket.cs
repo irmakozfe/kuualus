@@ -171,6 +171,8 @@ namespace Thrust.Characters
 		{
 			if (IsDead){return;}
 
+			float deltaTime = (float)delta;
+
 			float rotationInput = Input.GetAxis(
 				Config.RotateLeftActionName,
 				Config.RotateRightActionName
@@ -178,12 +180,12 @@ namespace Thrust.Characters
 
 			if (Mathf.Abs(rotationInput) > 0.01f)
 			{
-				ApplyTorque(rotationInput * RotationTorque);
+				ApplyTorque(rotationInput * RotationTorque * deltaTime);
 			}
 
 			bool isThrusting = Input.IsActionPressed(Config.RocketThrustActionName);
 			float target = isThrusting ? 1 : 0;
-			_thrustLevel = Mathf.MoveToward(_thrustLevel, target, ThrustRampSpeed * (float)delta);
+			_thrustLevel = Mathf.MoveToward(_thrustLevel, target, ThrustRampSpeed * deltaTime);
 
 			_thrustSound.VolumeDb = Mathf.LinearToDb(Mathf.Max(_thrustLevel, 0.0001f));
 

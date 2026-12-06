@@ -46,7 +46,7 @@ collision_mask = 3
 gravity_scale = 0.06
 linear_damp = 0.04
 angular_damp = 4.0
-RotationTorque = 3000.0
+RotationTorque = 230000.0
 MaxLinearSpeed = 180.0
 MaxAngularSpeed = 300.0
 SafeImpactSpeed = 80.0
@@ -89,6 +89,9 @@ offset_bottom = 17.0
 scale = Vector2(2, 2)
 value = 70.0
 
+[node name="Minimap" parent="HUD" index="1" unique_id=2050790845 node_paths=PackedStringArray("_tileMap")]
+_tileMap = NodePath("../../Level1/TileMapLayer3")
+
 [node name="TextureRect" type="TextureRect" parent="HUD" unique_id=2127242707]
 texture_filter = 1
 offset_left = 138.0
@@ -97,9 +100,6 @@ offset_right = 161.0
 offset_bottom = 27.0
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("6_1sdst")
-
-[node name="Minimap" parent="HUD" index="2" unique_id=2050790845 node_paths=PackedStringArray("_tileMap")]
-_tileMap = NodePath("../../Level1/TileMapLayer3")
 
 [node name="FuelBar" type="TextureProgressBar" parent="HUD" unique_id=934622113]
 texture_filter = 1
