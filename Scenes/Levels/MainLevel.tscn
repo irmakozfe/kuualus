@@ -5,12 +5,14 @@
 [ext_resource type="PackedScene" uid="uid://docnn278vned" path="res://Scenes/Characters/LandingPad.tscn" id="3_lnwy5"]
 [ext_resource type="PackedScene" uid="uid://d1hju74v7ecby" path="res://Scenes/HUD/HUD.tscn" id="4_gr4ap"]
 [ext_resource type="Script" uid="uid://ejt5y18f2odc" path="res://Code/UI/HUD.cs" id="5_pdwyb"]
+[ext_resource type="Texture2D" uid="uid://cqhw8ahpa5s3f" path="res://Art/Icon/health_icon.png" id="6_1sdst"]
 [ext_resource type="Texture2D" uid="uid://dqa4y4eqfm70h" path="res://Art/HealthBar/healthbar_under.png" id="6_gkceq"]
 [ext_resource type="AudioStream" uid="uid://w4xrrlu1hmg3" path="res://Audio/jimgor33-timelapse-164084.wav" id="6_rqyoi"]
 [ext_resource type="Texture2D" uid="uid://4nhj6lyo06xh" path="res://Art/HealthBar/healthbar_over.png" id="7_7woyo"]
 [ext_resource type="Texture2D" uid="uid://rqmwsur4ifx0" path="res://Art/Characters/Crate.png" id="7_sx5r3"]
 [ext_resource type="Texture2D" uid="uid://d3rdbd1hu1k61" path="res://Art/HealthBar/healthbar_progress_blue.png" id="8_gkceq"]
 [ext_resource type="Script" uid="uid://r3kkpmpyss1u" path="res://Scenes/Levels/FuelBar.cs" id="9_gkceq"]
+[ext_resource type="Texture2D" uid="uid://bb2rs7jvcf42g" path="res://Art/Icon/fuel_icon.png" id="11_qhpsr"]
 [ext_resource type="Script" uid="uid://cd3mxnmexseyk" path="res://Code/DeliveryPad.cs" id="12_7woyo"]
 [ext_resource type="PackedScene" uid="uid://b2sl1w747gcp6" path="res://Scenes/Effects/EffectPlayer.tscn" id="13_effpl"]
 
@@ -87,7 +89,16 @@ offset_bottom = 17.0
 scale = Vector2(2, 2)
 value = 70.0
 
-[node name="Minimap" parent="HUD" index="1" unique_id=2050790845 node_paths=PackedStringArray("_tileMap")]
+[node name="TextureRect" type="TextureRect" parent="HUD" unique_id=2127242707]
+texture_filter = 1
+offset_left = 138.0
+offset_top = 4.0
+offset_right = 161.0
+offset_bottom = 27.0
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("6_1sdst")
+
+[node name="Minimap" parent="HUD" index="2" unique_id=2050790845 node_paths=PackedStringArray("_tileMap")]
 _tileMap = NodePath("../../Level1/TileMapLayer3")
 
 [node name="FuelBar" type="TextureProgressBar" parent="HUD" unique_id=934622113]
@@ -104,6 +115,15 @@ texture_over = ExtResource("7_7woyo")
 texture_progress = ExtResource("8_gkceq")
 texture_progress_offset = Vector2(2, 2)
 script = ExtResource("9_gkceq")
+
+[node name="TextureRect2" type="TextureRect" parent="HUD" unique_id=1658087670]
+texture_filter = 1
+offset_left = 135.0
+offset_top = 28.0
+offset_right = 175.0
+offset_bottom = 68.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("11_qhpsr")
 
 [node name="CargoNotification" type="CanvasLayer" parent="." unique_id=1441838582]
 
