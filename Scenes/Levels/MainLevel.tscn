@@ -90,7 +90,11 @@ scale = Vector2(2, 2)
 value = 70.0
 
 [node name="Minimap" parent="HUD" index="1" unique_id=2050790845 node_paths=PackedStringArray("_tileMap")]
+modulate = Color(1, 1, 1, 0.67058825)
 _tileMap = NodePath("../../Level1/TileMapLayer3")
+
+[node name="MinimapFrame" parent="HUD" index="2" unique_id=647510177]
+modulate = Color(1, 1, 1, 0.67058825)
 
 [node name="TextureRect" type="TextureRect" parent="HUD" unique_id=2127242707]
 texture_filter = 1
