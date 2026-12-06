@@ -203,7 +203,7 @@ namespace Thrust.Systems
 		}
 		public override void _UnhandledInput(InputEvent @event)
 		{
-			if (!@event.IsActionPressed("pause")) return;
+			if (!@event.IsActionPressed(Config.PauseActionName)) return;
 
 			if (ActiveState?.StateType == GameStateType.InGame)
 			{
